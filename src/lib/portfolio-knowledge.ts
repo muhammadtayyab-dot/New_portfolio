@@ -30,5 +30,9 @@ export const knowledge = [
     {
         keywords: ["hi", "hello", "hey"],
         answer: "Hello! I'm Muhammad's AI assistant. How can I help you today?"
+    },
+    {
+        keywords: ["flutter", "react", "apps", "mobile", "web", "make apps"],
+        answer: "Yes, I can make both Flutter and React applications."
     }
 ];

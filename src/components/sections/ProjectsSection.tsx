@@ -31,6 +31,7 @@ export function ProjectsSection() {
                         desc: "Enterprise-grade intelligence system powered by LangChain. Automated scraping and synthesis of market data into actionable AI reports.",
                         icon: Cpu,
                         color: "text-purple-400",
+                        url: "https://mindlee.net/",
                     },
                     {
                         title: "Sahayak",
@@ -38,6 +39,7 @@ export function ProjectsSection() {
                         desc: "High-performance service ecosystem. Integrated real-time booking, full-stack dashboard, and cross-platform mobile experiences.",
                         icon: Globe,
                         color: "text-blue-400",
+                        url: "https://sahayakonline.com/",
                     },
                 ].map((p, i) => (
                     <motion.div
@@ -64,8 +66,8 @@ export function ProjectsSection() {
                                     className="px-0 text-primary group-hover:gap-3 transition-all"
                                     asChild
                                 >
-                                    <a href="#contact">
-                                        Check for Case Study <ArrowRight className="ml-2 h-4 w-4" />
+                                    <a href={p.url} target="_blank" rel="noopener noreferrer">
+                                        Visit Protocol <ArrowRight className="ml-2 h-4 w-4" />
                                     </a>
                                 </Button>
                             </CardFooter>

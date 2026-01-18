@@ -28,7 +28,7 @@ const STORAGE_KEY = "muhammad-portfolio-chat-history";
 
 const fuse = new Fuse(knowledge, {
     keys: ["keywords"],
-    threshold: 0.4,
+    threshold: 0.3,
 });
 
 export function ChatWindow({ isOpen, onClose }: ChatWindowProps) {
@@ -100,11 +100,10 @@ export function ChatWindow({ isOpen, onClose }: ChatWindowProps) {
 
         setTimeout(() => {
             const result = fuse.search(userText);
-            let botResponse =
-                "I'm still learning... ask me about my projects, rates, or skills!";
+            let botResponse = result.length > 0 ? result[0].item.answer : null;
 
-            if (result.length > 0) {
-                botResponse = result[0].item.answer;
+            if (!botResponse) {
+                botResponse = "I can only answer questions about: \n• Who I am \n• My Tech Stack & Skills \n• Projects (Mindlee, Sahayak) \n• Contact Info \n• Rates & Hiring";
             }
 
             const botMsg: Message = {
